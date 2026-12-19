@@ -223,7 +223,7 @@ export default function Hero() {
                     "linear-gradient(135deg, #f59e0b 0%, #ea580c 100%)",
                 }}
               >
-                Book a Consultation
+                Contact Me
               </motion.a>
 
               {/* Secondary */}
@@ -245,50 +245,51 @@ export default function Hero() {
 
           {/* ────────── RIGHT — IMAGE + CONSTELLATION ────────── */}
           <motion.div
-            initial={{ opacity: 0, x: 64 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.95, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex justify-center lg:justify-end"
-          >
+  initial={{ opacity: 0, x: 64 }}
+  animate={{ opacity: 1, x: 0 }}
+  transition={{ duration: 0.95, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+  className="relative flex justify-center lg:justify-end"
+>
+  {/* Constellation SVG — positioned behind image */}
+  <div className="pointer-events-none absolute inset-0 -inset-x-10">
+    <ConstellationBg />
+  </div>
 
-            {/* Constellation SVG — positioned behind image */}
-            <div className="pointer-events-none absolute inset-0 -inset-x-10">
-              <ConstellationBg />
-            </div>
+  {/* Ambient glow bloom behind person */}
+  <div
+    className="pointer-events-none absolute inset-0 flex items-center justify-center lg:justify-end"
+    aria-hidden="true"
+  >
+    <div
+      className="h-[520px] w-[420px] max-w-full rounded-xl blur-3xl"
+      style={{
+        background:
+          "radial-gradient(ellipse at center, rgba(234,88,12,0.12) 0%, rgba(180,83,9,0.06) 60%, transparent 100%)",
+      }}
+    />
+  </div>
 
-            {/* Ambient glow bloom behind person */}
-            <div
-              className="pointer-events-none absolute inset-0 flex items-center justify-center lg:justify-end"
-              aria-hidden="true"
-            >
-              <div className="h-[440px] w-[340px] max-w-full rounded-xl blur-3xl"
-                style={{
-                  background:
-                    "radial-gradient(ellipse at center, rgba(234,88,12,0.12) 0%, rgba(180,83,9,0.06) 60%, transparent 100%)",
-                }} />
-            </div>
+  {/* Person image frame — bada kiya gaya */}
+  <motion.div
+    whileHover={{ scale: 1.025 }}
+    transition={{ type: "spring", stiffness: 280, damping: 24 }}
+    className="relative z-10 w-[86vw] h-[86vw] sm:w-[390px] sm:h-[500px] lg:w-[42vw] lg:h-[84vh] max-w-[540px] max-h-[760px] overflow-hidden rounded-xl"
+  >
+    {/* Thin amber border ring */}
+    <div className="absolute inset-0 z-20 rounded-xl ring-1 ring-amber-400/22 pointer-events-none" />
 
-            {/* Person image frame */}
-            <motion.div
-              whileHover={{ scale: 1.025 }}
-              transition={{ type: "spring", stiffness: 280, damping: 24 }}
-              className="relative z-10 w-[72vw] h-[72vw] sm:w-[320px] sm:h-[420px] lg:w-[34vw] lg:h-[74vh] max-w-[440px] max-h-[660px]"
-            >
-              {/* Thin amber border ring */}
-              <div className="absolute inset-0 z-20 rounded-xl ring-1 ring-amber-400/22 pointer-events-none" />
+    {/* Subtle bottom gradient fade */}
+    <div className="absolute bottom-0 left-0 right-0 z-20 h-1/4 rounded-b-xl bg-gradient-to-t from-[#050c1a] via-[#050c1a]/60 to-transparent pointer-events-none" />
 
-              {/* Subtle bottom gradient fade (blends person into bg) */}
-              <div className="absolute bottom-0 left-0 right-0 z-20 h-1/4 rounded-b-xl bg-gradient-to-t from-[#050c1a] via-[#050c1a]/60 to-transparent pointer-events-none" />
-
-              <Image
-                src="/logo3.png"
-                alt="Vaibhav Shukla — Professional Thumbnail Designer"
-                fill
-                className="rounded-xl object-cover object-top"
-                priority
-              />
-            </motion.div>
-          </motion.div>
+    <Image
+      src="/logo3.png"
+      alt="Vaibhav Shukla — Professional Thumbnail Designer"
+      fill
+      className="rounded-xl object-cover object-top scale-110 origin-top transition-transform duration-500"
+      priority
+    />
+  </motion.div>
+</motion.div>
 
         </div>
 
